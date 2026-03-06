@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadia Macedo - 77707</title>
+
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Página */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Caixa principal */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        /* Campos do formulário */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #333;
+        }
+
+        /* Mensagens de erro */
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Botão */
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #222;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        /* Mensagem de sucesso */
+        .success-message {
+            display: none;
+            text-align: center;
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <form id="login-form">
+            <h1>Student Login</h1>
+
+            <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name">
+                <p class="error" id="first-name-error">Please enter your first name.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name">
+                <p class="error" id="last-name-error">Please enter your last name.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email">
+                <p class="error" id="email-error">Please enter a valid email address.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password">
+                <p class="error" id="password-error">Password must be at least 8 characters.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="student-id">Student ID</label>
+                <input type="text" id="student-id">
+                <p class="error" id="student-id-error">Please enter your student ID.</p>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="success-message" id="success-message">
+            Login successful!
+        </div>
+    </div>
+
+    <script>
+        // Selecionar elementos do formulário
+        const form = document.getElementById("login-form");
+        const firstName = document.getElementById("first-name");
+        const lastName = document.getElementById("last-name");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const studentId = document.getElementById("student-id");
+
+        // Selecionar mensagens de erro
+        const firstNameError = document.getElementById("first-name-error");
+        const lastNameError = document.getElementById("last-name-error");
+        const emailError = document.getElementById("email-error");
+        const passwordError = document.getElementById("password-error");
+        const studentIdError = document.getElementById("student-id-error");
+
+        // Selecionar mensagem de sucesso
+        const successMessage = document.getElementById("success-message");
+
+        // Função para validar email
+        function isValidEmail(emailValue) {
+            return emailValue.includes("@") && emailValue.includes(".");
+        }
+
+        // Evento de submissão do formulário
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            // Assume que o formulário está válido
+            let isValid = true;
+
+            // Validar First Name
+            if (firstName.value.trim() === "") {
+                firstNameError.style.display = "block";
+                isValid = false;
+            } else {
+                firstNameError.style.display = "none";
+            }
+
+            // Validar Last Name
+            if (lastName.value.trim() === "") {
+                lastNameError.style.display = "block";
+                isValid = false;
+            } else {
+                lastNameError.style.display = "none";
+            }
+
+            // Validar Email
+            if (!isValidEmail(email.value.trim())) {
+                emailError.style.display = "block";
+                isValid = false;
+            } else {
+                emailError.style.display = "none";
+            }
+
+            // Validar Password
+            if (password.value.trim().length < 8) {
+                passwordError.style.display = "block";
+                isValid = false;
+            } else {
+                passwordError.style.display = "none";
+            }
+
+            // Validar Student ID
+            if (studentId.value.trim() === "") {
+                studentIdError.style.display = "block";
+                isValid = false;
+            } else {
+                studentIdError.style.display = "none";
+            }
+
+            // Se tudo estiver correto
+            if (isValid) {
+                // Limpar campos
+                firstName.value = "";
+                lastName.value = "";
+                email.value = "";
+                password.value = "";
+                studentId.value = "";
+
+                // Esconder mensagens de erro
+                firstNameError.style.display = "none";
+                lastNameError.style.display = "none";
+                emailError.style.display = "none";
+                passwordError.style.display = "none";
+                studentIdError.style.display = "none";
+
+                // Esconder formulário e mostrar sucesso
+                form.style.display = "none";
+                successMessage.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+</html>
