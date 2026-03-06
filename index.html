@@ -6,14 +6,14 @@
     <title>Nadia Macedo - 77707</title>
 
     <style>
-        /* Reset básico */
+        /* Basic CSS reset */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        /* Página */
+        /* Page layout */
         body {
             font-family: Arial, sans-serif;
             background: #f4f4f4;
@@ -23,7 +23,7 @@
             align-items: center;
         }
 
-        /* Caixa principal */
+        /* Main container for the form */
         .container {
             width: 100%;
             max-width: 420px;
@@ -39,11 +39,12 @@
             color: #222;
         }
 
-        /* Campos do formulário */
+        /* Form field group */
         .form-group {
             margin-bottom: 16px;
         }
 
+        /* Labels */
         label {
             display: block;
             margin-bottom: 6px;
@@ -51,6 +52,7 @@
             color: #333;
         }
 
+        /* Input fields */
         input {
             width: 100%;
             padding: 10px;
@@ -59,12 +61,13 @@
             font-size: 16px;
         }
 
+        /* Highlight input when focused */
         input:focus {
             outline: none;
             border-color: #333;
         }
 
-        /* Mensagens de erro */
+        /* Error message style */
         .error {
             color: red;
             font-size: 14px;
@@ -72,7 +75,7 @@
             display: none;
         }
 
-        /* Botão */
+        /* Submit button */
         button {
             width: 100%;
             padding: 12px;
@@ -88,7 +91,7 @@
             background: #444;
         }
 
-        /* Mensagem de sucesso */
+        /* Success message after form submission */
         .success-message {
             display: none;
             text-align: center;
@@ -101,49 +104,57 @@
 <body>
 
     <div class="container">
+        <!-- Student login form -->
         <form id="login-form">
             <h1>Student Login</h1>
 
+            <!-- First name field -->
             <div class="form-group">
                 <label for="first-name">First Name</label>
                 <input type="text" id="first-name">
                 <p class="error" id="first-name-error">Please enter your first name.</p>
             </div>
 
+            <!-- Last name field -->
             <div class="form-group">
                 <label for="last-name">Last Name</label>
                 <input type="text" id="last-name">
                 <p class="error" id="last-name-error">Please enter your last name.</p>
             </div>
 
+            <!-- Email field -->
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="text" id="email">
                 <p class="error" id="email-error">Please enter a valid email address.</p>
             </div>
 
+            <!-- Password field -->
             <div class="form-group">
                 <label for="password">Password</label>
                 <input type="password" id="password">
                 <p class="error" id="password-error">Password must be at least 8 characters.</p>
             </div>
 
+            <!-- Student ID field -->
             <div class="form-group">
                 <label for="student-id">Student ID</label>
                 <input type="text" id="student-id">
                 <p class="error" id="student-id-error">Please enter your student ID.</p>
             </div>
 
+            <!-- Submit button -->
             <button type="submit">Login</button>
         </form>
 
+        <!-- Success message displayed after valid submission -->
         <div class="success-message" id="success-message">
             Login successful!
         </div>
     </div>
 
     <script>
-        // Selecionar elementos do formulário
+        // Get references to the form and input fields
         const form = document.getElementById("login-form");
         const firstName = document.getElementById("first-name");
         const lastName = document.getElementById("last-name");
@@ -151,29 +162,31 @@
         const password = document.getElementById("password");
         const studentId = document.getElementById("student-id");
 
-        // Selecionar mensagens de erro
+        // Get references to error message elements
         const firstNameError = document.getElementById("first-name-error");
         const lastNameError = document.getElementById("last-name-error");
         const emailError = document.getElementById("email-error");
         const passwordError = document.getElementById("password-error");
         const studentIdError = document.getElementById("student-id-error");
 
-        // Selecionar mensagem de sucesso
+        // Get success message element
         const successMessage = document.getElementById("success-message");
 
-        // Função para validar email
+        // Function to validate email format
         function isValidEmail(emailValue) {
             return emailValue.includes("@") && emailValue.includes(".");
         }
 
-        // Evento de submissão do formulário
+        // Listen for the form submission event
         form.addEventListener("submit", function(e) {
+
+            // Prevent the default form submission behaviour
             e.preventDefault();
 
-            // Assume que o formulário está válido
+            // Assume the form is valid initially
             let isValid = true;
 
-            // Validar First Name
+            // Validate first name field
             if (firstName.value.trim() === "") {
                 firstNameError.style.display = "block";
                 isValid = false;
@@ -181,7 +194,7 @@
                 firstNameError.style.display = "none";
             }
 
-            // Validar Last Name
+            // Validate last name field
             if (lastName.value.trim() === "") {
                 lastNameError.style.display = "block";
                 isValid = false;
@@ -189,7 +202,7 @@
                 lastNameError.style.display = "none";
             }
 
-            // Validar Email
+            // Validate email field
             if (!isValidEmail(email.value.trim())) {
                 emailError.style.display = "block";
                 isValid = false;
@@ -197,7 +210,7 @@
                 emailError.style.display = "none";
             }
 
-            // Validar Password
+            // Validate password (minimum 8 characters)
             if (password.value.trim().length < 8) {
                 passwordError.style.display = "block";
                 isValid = false;
@@ -205,7 +218,7 @@
                 passwordError.style.display = "none";
             }
 
-            // Validar Student ID
+            // Validate student ID field
             if (studentId.value.trim() === "") {
                 studentIdError.style.display = "block";
                 isValid = false;
@@ -213,24 +226,27 @@
                 studentIdError.style.display = "none";
             }
 
-            // Se tudo estiver correto
+            // If all fields are valid
             if (isValid) {
-                // Limpar campos
+
+                // Clear all input fields
                 firstName.value = "";
                 lastName.value = "";
                 email.value = "";
                 password.value = "";
                 studentId.value = "";
 
-                // Esconder mensagens de erro
+                // Hide any error messages
                 firstNameError.style.display = "none";
                 lastNameError.style.display = "none";
                 emailError.style.display = "none";
                 passwordError.style.display = "none";
                 studentIdError.style.display = "none";
 
-                // Esconder formulário e mostrar sucesso
+                // Hide the form
                 form.style.display = "none";
+
+                // Display the success message
                 successMessage.style.display = "block";
             }
         });
