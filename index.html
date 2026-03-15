@@ -6,155 +6,187 @@
     <title>Nadia Macedo - 77707</title>
 
     <style>
-        /* Basic CSS reset */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
         }
 
-        /* Page layout */
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff, #f5f3ff);
+            padding: 20px;
         }
 
-        /* Main container for the form */
         .container {
             width: 100%;
-            max-width: 420px;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 430px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 35px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            animation: fadeIn 0.6s ease;
         }
 
         h1 {
             text-align: center;
-            margin-bottom: 20px;
-            color: #222;
+            margin-bottom: 10px;
+            color: #1e293b;
+            font-size: 28px;
         }
 
-        /* Form field group */
+        .subtitle {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
-        /* Labels */
         label {
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 7px;
             font-weight: bold;
-            color: #333;
+            color: #334155;
+            font-size: 14px;
         }
 
-        /* Input fields */
         input {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #bbb;
-            border-radius: 6px;
-            font-size: 16px;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.25s ease;
+            background: #f8fafc;
         }
 
-        /* Highlight input when focused */
         input:focus {
             outline: none;
-            border-color: #333;
+            border-color: #6366f1;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
         }
 
-        /* Error message style */
         .error {
-            color: red;
-            font-size: 14px;
-            margin-top: 5px;
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 6px;
             display: none;
         }
 
-        /* Submit button */
         button {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             border: none;
-            background: #222;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: white;
             font-size: 16px;
-            border-radius: 6px;
+            font-weight: bold;
             cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            margin-top: 10px;
         }
 
         button:hover {
-            background: #444;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);
+            opacity: 0.98;
         }
 
-        /* Success message after form submission */
+        button:active {
+            transform: translateY(0);
+        }
+
         .success-message {
             display: none;
             text-align: center;
-            color: green;
-            font-size: 20px;
-            font-weight: bold;
+            padding: 30px 20px;
+            border-radius: 16px;
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message h2 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .success-message p {
+            color: #15803d;
+            font-size: 15px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- Student login form -->
         <form id="login-form">
             <h1>Student Login</h1>
+            <p class="subtitle">Please enter your details to continue</p>
 
-            <!-- First name field -->
             <div class="form-group">
                 <label for="first-name">First Name</label>
-                <input type="text" id="first-name">
+                <input type="text" id="first-name" placeholder="Enter your first name">
                 <p class="error" id="first-name-error">Please enter your first name.</p>
             </div>
 
-            <!-- Last name field -->
             <div class="form-group">
                 <label for="last-name">Last Name</label>
-                <input type="text" id="last-name">
+                <input type="text" id="last-name" placeholder="Enter your last name">
                 <p class="error" id="last-name-error">Please enter your last name.</p>
             </div>
 
-            <!-- Email field -->
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="text" id="email">
+                <input type="text" id="email" placeholder="Enter your email">
                 <p class="error" id="email-error">Please enter a valid email address.</p>
             </div>
 
-            <!-- Password field -->
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password">
+                <input type="password" id="password" placeholder="Enter your password">
                 <p class="error" id="password-error">Password must be at least 8 characters.</p>
             </div>
 
-            <!-- Student ID field -->
             <div class="form-group">
                 <label for="student-id">Student ID</label>
-                <input type="text" id="student-id">
+                <input type="text" id="student-id" placeholder="Enter your student ID">
                 <p class="error" id="student-id-error">Please enter your student ID.</p>
             </div>
 
-            <!-- Submit button -->
             <button type="submit">Login</button>
         </form>
 
-        <!-- Success message displayed after valid submission -->
         <div class="success-message" id="success-message">
-            Login successful!
+            <h2 id="welcome-message"></h2>
+            <p>Your details were submitted correctly.</p>
         </div>
     </div>
 
     <script>
-        // Get references to the form and input fields
         const form = document.getElementById("login-form");
         const firstName = document.getElementById("first-name");
         const lastName = document.getElementById("last-name");
@@ -162,31 +194,24 @@
         const password = document.getElementById("password");
         const studentId = document.getElementById("student-id");
 
-        // Get references to error message elements
         const firstNameError = document.getElementById("first-name-error");
         const lastNameError = document.getElementById("last-name-error");
         const emailError = document.getElementById("email-error");
         const passwordError = document.getElementById("password-error");
         const studentIdError = document.getElementById("student-id-error");
 
-        // Get success message element
         const successMessage = document.getElementById("success-message");
+        const welcomeMessage = document.getElementById("welcome-message");
 
-        // Function to validate email format
         function isValidEmail(emailValue) {
             return emailValue.includes("@") && emailValue.includes(".");
         }
 
-        // Listen for the form submission event
         form.addEventListener("submit", function(e) {
-
-            // Prevent the default form submission behaviour
             e.preventDefault();
 
-            // Assume the form is valid initially
             let isValid = true;
 
-            // Validate first name field
             if (firstName.value.trim() === "") {
                 firstNameError.style.display = "block";
                 isValid = false;
@@ -194,7 +219,6 @@
                 firstNameError.style.display = "none";
             }
 
-            // Validate last name field
             if (lastName.value.trim() === "") {
                 lastNameError.style.display = "block";
                 isValid = false;
@@ -202,7 +226,6 @@
                 lastNameError.style.display = "none";
             }
 
-            // Validate email field
             if (!isValidEmail(email.value.trim())) {
                 emailError.style.display = "block";
                 isValid = false;
@@ -210,7 +233,6 @@
                 emailError.style.display = "none";
             }
 
-            // Validate password (minimum 8 characters)
             if (password.value.trim().length < 8) {
                 passwordError.style.display = "block";
                 isValid = false;
@@ -218,7 +240,6 @@
                 passwordError.style.display = "none";
             }
 
-            // Validate student ID field
             if (studentId.value.trim() === "") {
                 studentIdError.style.display = "block";
                 isValid = false;
@@ -226,27 +247,24 @@
                 studentIdError.style.display = "none";
             }
 
-            // If all fields are valid
             if (isValid) {
+                const userName = firstName.value.trim();
 
-                // Clear all input fields
+                welcomeMessage.textContent = `Welcome ${userName}!`;
+
                 firstName.value = "";
                 lastName.value = "";
                 email.value = "";
                 password.value = "";
                 studentId.value = "";
 
-                // Hide any error messages
                 firstNameError.style.display = "none";
                 lastNameError.style.display = "none";
                 emailError.style.display = "none";
                 passwordError.style.display = "none";
                 studentIdError.style.display = "none";
 
-                // Hide the form
                 form.style.display = "none";
-
-                // Display the success message
                 successMessage.style.display = "block";
             }
         });
